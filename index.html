@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Client Secure Vault - Native App Portal">
+  <title>Client Secure Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- Cohesive Blended Mesh Background -->
+  <div class="app-bg-wrapper">
+    <div class="mesh-glow glow-emerald"></div>
+    <div class="mesh-glow glow-blue"></div>
+    <div class="noise-texture"></div>
+
+    <!-- Integrated Native App Frame / Chassis -->
+    <div class="app-chassis">
+
+      <!-- ====================================================== -->
+      <!-- SCREEN 1: LOCKED VIEW (FULL-HEIGHT NATIVE PASSCODE APP)-->
+      <!-- ====================================================== -->
+      <section id="view-locked" class="app-screen active">
+        
+        <!-- App Topbar -->
+        <header class="app-topbar">
+          <div class="app-chip">
+            <span class="chip-dot"></span>
+            <span>SECURE VAULT</span>
+          </div>
+          <button id="btn-sound-toggle" class="app-icon-btn" title="Toggle Sound" aria-label="Toggle Sound">
+            <svg id="sound-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg id="sound-icon-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+        </header>
+
+        <!-- Lockpad Content Area (Proportionally filled) -->
+        <main class="lockpad-body">
+          
+          <div class="lockpad-top-section">
+            <!-- Vault Emblem -->
+            <div class="vault-emblem" id="vault-emblem">
+              <div class="vault-dial">
+                <div class="dial-notch notch-1"></div>
+                <div class="dial-notch notch-2"></div>
+                <div class="dial-notch notch-3"></div>
+                <div class="dial-notch notch-4"></div>
+                <div class="dial-center">
+                  <svg id="emblem-lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Passcode Header -->
+            <div class="lockpad-title-block">
+              <h1 id="pin-prompt-title" class="lockpad-title">Enter 6-Digit PIN</h1>
+              <p id="pin-prompt-desc" class="lockpad-subtitle">Enter passcode to unlock confidential files</p>
+            </div>
+
+            <!-- 6-Digit Slots -->
+            <div class="pin-slots-row" id="pin-slots-container" role="status" aria-label="PIN digit slots">
+              <div class="pin-slot" data-index="0"></div>
+              <div class="pin-slot" data-index="1"></div>
+              <div class="pin-slot" data-index="2"></div>
+              <div class="pin-slot" data-index="3"></div>
+              <div class="pin-slot" data-index="4"></div>
+              <div class="pin-slot" data-index="5"></div>
+            </div>
+
+            <!-- Status Notice -->
+            <div id="pin-status-message" class="pin-status-msg"></div>
+          </div>
+
+          <!-- Generously Proportioned Keypad -->
+          <div class="native-keypad" id="pin-keypad">
+            <button type="button" class="key-btn" data-key="1"><span class="num">1</span></button>
+            <button type="button" class="key-btn" data-key="2"><span class="num">2</span></button>
+            <button type="button" class="key-btn" data-key="3"><span class="num">3</span></button>
+            <button type="button" class="key-btn" data-key="4"><span class="num">4</span></button>
+            <button type="button" class="key-btn" data-key="5"><span class="num">5</span></button>
+            <button type="button" class="key-btn" data-key="6"><span class="num">6</span></button>
+            <button type="button" class="key-btn" data-key="7"><span class="num">7</span></button>
+            <button type="button" class="key-btn" data-key="8"><span class="num">8</span></button>
+            <button type="button" class="key-btn" data-key="9"><span class="num">9</span></button>
+            <button type="button" class="key-btn key-action" data-action="clear" title="Clear">
+              <span class="action-label">CLR</span>
+            </button>
+            <button type="button" class="key-btn" data-key="0"><span class="num">0</span></button>
+            <button type="button" class="key-btn key-action" data-action="backspace" title="Delete">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="key-icon">
+                <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+                <line x1="18" y1="9" x2="12" y2="15"></line>
+                <line x1="12" y1="9" x2="18" y2="15"></line>
+              </svg>
+            </button>
+          </div>
+
+          <input type="password" id="physical-pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" class="hidden-input" autocomplete="off">
+        </main>
+
+        <!-- App Bottombar -->
+        <footer class="app-bottombar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shield-tiny">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>AES-256-GCM End-to-End Encryption</span>
+        </footer>
+
+      </section>
+
+      <!-- ====================================================== -->
+      <!-- SCREEN 2: UNLOCKED VIEW (FULL-HEIGHT RICH DELIVERY)    -->
+      <!-- ====================================================== -->
+      <section id="view-unlocked" class="app-screen hidden">
+        
+        <!-- App Topbar -->
+        <header class="app-topbar">
+          <div class="brand-group">
+            <div class="brand-shield-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+              </svg>
+            </div>
+            <div class="brand-text-col">
+              <span class="app-name">DELIVERY VAULT</span>
+              <span class="app-status">VERIFIED ACCESS</span>
+            </div>
+          </div>
+
+          <button id="btn-lock-now" class="app-lock-btn" title="Lock Portal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lock-icon-svg">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Lock</span>
+          </button>
+        </header>
+
+        <!-- Unlocked Body (Filled with rich delivery details) -->
+        <main class="unlocked-body">
+          
+          <div class="drive-app-section">
+            
+            <div class="verified-ribbon">
+              <span class="pulse-emerald"></span>
+              <span>AUTHENTICATED CLIENT DELIVERY</span>
+            </div>
+
+            <!-- Google Drive Section Header -->
+            <div class="drive-header-row">
+              <div class="drive-logo-box">
+                <svg viewBox="0 0 87.3 78" class="google-drive-logo">
+                  <path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/>
+                  <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/>
+                  <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/>
+                  <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/>
+                  <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/>
+                  <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/>
+                </svg>
+              </div>
+              <div class="drive-title-col">
+                <span class="drive-meta-tag">GOOGLE DRIVE CLOUD</span>
+                <h2 class="drive-folder-heading" id="drive-folder-name">Project Delivery Assets</h2>
+              </div>
+            </div>
+
+            <!-- Delivery Stats Badges (Fills vertical height naturally) -->
+            <div class="delivery-pills-row">
+              <div class="delivery-pill">
+                <span class="pill-title">STATUS</span>
+                <span class="pill-value text-emerald">READY</span>
+              </div>
+              <div class="delivery-pill">
+                <span class="pill-title">TYPE</span>
+                <span class="pill-value text-cyan">CLOUD FOLDER</span>
+              </div>
+              <div class="delivery-pill">
+                <span class="pill-title">ACCESS</span>
+                <span class="pill-value text-white">UNRESTRICTED</span>
+              </div>
+            </div>
+
+            <p class="drive-summary-text">
+              All raw deliverables, source images, and project documentation are ready in your private Google Drive folder.
+            </p>
+
+            <!-- Integrated Link Row -->
+            <div class="drive-link-panel">
+              <div class="link-field-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link-svg-icon">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                <input type="text" id="drive-link-input" readonly value="https://drive.google.com/drive/folders/1Z1g3DZvzGGOor9MCx67HUREC46Iujb_o?usp=sharing" class="url-input">
+              </div>
+              <button type="button" id="btn-copy-drive" class="copy-action-btn" title="Copy Link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="copy-svg">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copy-btn-text">Copy</span>
+              </button>
+            </div>
+
+            <!-- Primary Action Open Drive -->
+            <div class="drive-cta-wrap">
+              <a id="btn-open-drive" href="https://drive.google.com/drive/folders/1Z1g3DZvzGGOor9MCx67HUREC46Iujb_o?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-primary-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="external-icon">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                <span>Open Google Drive Folder</span>
+              </a>
+            </div>
+
+          </div>
+
+        </main>
+
+        <!-- App Bottombar -->
+        <footer class="app-bottombar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shield-tiny">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span>End-to-End Cryptographic Session • Zero-Knowledge</span>
+        </footer>
+
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
